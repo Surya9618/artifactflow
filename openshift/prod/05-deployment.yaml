@@ -1,0 +1,85 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: package-import-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: package-import-backend
+  template:
+    metadata:
+      labels:
+        app: package-import-backend
+    spec:
+      containers:
+        - name: package-import-backend
+          image: image-registry.openshift-image-registry.svc:5000/your-project/package-import-backend:prod
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 7000
+              name: http
+          envFrom:
+            - configMapRef:
+                name: package-import-config
+            - secretRef:
+                name: package-import-secrets
+          env:
+            - name: JAVA_OPTS
+              value: "-Djava.io.tmpdir=/opt/app-root/data/tmp"
+          volumeMounts:
+            - name: app-data
+              mountPath: /opt/app-root/data
+            - name: nfs-data
+              mountPath: /mnt/nfs
+          readinessProbe:
+            httpGet:
+              path: /api/imports
+              port: http
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/imports
+              port: http
+            initialDelaySeconds: 60
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
+      volumes:
+        - name: app-data
+          persistentVolumeClaim:
+            claimName: package-import-data-pvc
+        - name: nfs-data
+          persistentVolumeClaim:
+            claimName: package-import-nfs-pvc
+
+      # If prod Nexus uses a private/internal CA, mount a truststore secret and
+      # add the JAVA_TOOL_OPTIONS block below. Leave this commented for public CAs.
+      #
+      # volumes:
+      #   - name: nexus-truststore
+      #     secret:
+      #       secretName: nexus-truststore
+      #
+      # containers:
+      #   - name: package-import-backend
+      #     env:
+      #       - name: JAVA_TOOL_OPTIONS
+      #         value: >-
+      #           -Djavax.net.ssl.trustStore=/opt/certs/truststore.jks
+      #           -Djavax.net.ssl.trustStorePassword=$(TRUSTSTORE_PASSWORD)
+      #       - name: TRUSTSTORE_PASSWORD
+      #         valueFrom:
+      #           secretKeyRef:
+      #             name: nexus-truststore
+      #             key: truststore-password
+      #     volumeMounts:
+      #       - name: nexus-truststore
+      #         mountPath: /opt/certs
+      #         readOnly: true

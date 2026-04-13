@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: package-import-config
+data:
+  PORT: "7000"
+  PACKAGE_ENDPOINT_BASE_URL: "https://package-import.apps.example.com"
+  NEXUS_BASE_URL: "https://nexus.apps.example.com"
+  NEXUS_REPOSITORY: "raw-hosted"
+  NFS_ROOT: "/mnt/nfs"
+  TEMP_DIR: "/opt/app-root/data/tmp"
+  REGISTRY_FILE: "/opt/app-root/data/imports/imports.json"
+  APP_LOG_FILE: "/opt/app-root/data/logs/application.log"
+  IMPORT_AUDIT_LOG_FILE: "/opt/app-root/data/logs/import-audit.log"
+  SFTP_ALLOW_UNKNOWN_HOSTS: "false"

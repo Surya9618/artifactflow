@@ -1,0 +1,23 @@
+server:
+  port: ${PORT:7000}
+
+spring:
+  application:
+    name: package-import-backend
+
+app:
+  package-endpoint-base-url: ${PACKAGE_ENDPOINT_BASE_URL:http://localhost:${server.port}}
+  nexus:
+    base-url: ${NEXUS_BASE_URL:http://localhost:8081}
+    repository: ${NEXUS_REPOSITORY:raw-hosted}
+    username: ${NEXUS_USERNAME:}
+    password: ${NEXUS_PASSWORD:}
+  storage:
+    nfs-root: ${NFS_ROOT:${user.dir}/backend-data/nfs}
+    temp-dir: ${TEMP_DIR:${java.io.tmpdir}/package-import-app}
+    registry-file: ${REGISTRY_FILE:${user.dir}/backend-data/imports.json}
+  logging:
+    app-file: ${APP_LOG_FILE:${user.dir}/backend-data/logs/application.log}
+    import-audit-file: ${IMPORT_AUDIT_LOG_FILE:${user.dir}/backend-data/logs/import-audit.log}
+  sftp:
+    allow-unknown-hosts: ${SFTP_ALLOW_UNKNOWN_HOSTS:true}

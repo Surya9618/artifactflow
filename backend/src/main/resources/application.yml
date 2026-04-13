@@ -1,0 +1,33 @@
+server:
+  port: ${PORT:7000}
+
+spring:
+  application:
+    name: package-import-backend
+
+app:
+  package-endpoint-base-url: ${PACKAGE_ENDPOINT_BASE_URL:http://localhost:${  .port}}
+  nexus:
+    base-url: ${NEXUS_BASE_URL:http://localhost:8081}
+    repository: ${NEXUS_REPOSITORY:raw-hosted}
+    username: ${NEXUS_USERNAME:}
+    password: ${NEXUS_PASSWORD:}
+  storage:
+    nfs-root: ${NFS_ROOT:${user.dir}/backend-data/nfs}
+    temp-dir: ${TEMP_DIR:${java.io.tmpdir}/package-import-app}
+    registry-file: ${REGISTRY_FILE:${user.dir}/backend-data/imports.json}
+  logging:
+    app-file: ${APP_LOG_FILE:${user.dir}/backend-data/logs/application.log}
+    import-audit-file: ${IMPORT_AUDIT_LOG_FILE:${user.dir}/backend-data/logs/import-audit.log}
+  sftp:
+    allow-unknown-hosts: ${SFTP_ALLOW_UNKNOWN_HOSTS:true}
+  ldap:
+    enabled: ${LDAP_ENABLED:false}
+    url: ${LDAP_URL:}
+    base-dn: ${LDAP_BASE_DN:}
+    user-dn-patterns: ${LDAP_USER_DN_PATTERNS:uid={0}}
+    group-search-base: ${LDAP_GROUP_SEARCH_BASE:}
+    manager-dn: ${LDAP_MANAGER_DN:}
+    manager-password: ${LDAP_MANAGER_PASSWORD:}
+    user-id-attribute: ${LDAP_USER_ID_ATTRIBUTE:uid}
+    display-name-attribute: ${LDAP_DISPLAY_NAME_ATTRIBUTE:cn}
