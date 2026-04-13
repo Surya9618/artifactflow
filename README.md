@@ -15,6 +15,9 @@ Note: As of now only NFS & SFTP were implemented in this app
 1. Code is in backend folder
 2. Run the Spring Application class "PackageImportBackendApplication" to test the backend on http://localhost:7000
 
+## Nexus
+- We need a nexus repo running and configured in application.yaml
+
 ## Main backend endpoints
 
 - `POST /api/imports`
