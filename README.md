@@ -6,12 +6,14 @@ This project contains:
 - a Node/Express backend in `server/`
 - a package import flow that can pull artifacts from `filesystem`, `nfs`, `google-drive`, `one-drive`, `server`, or direct browser upload
 - Nexus upload support plus a user-facing package endpoint
+- Run it with `npm run server` or `npm run dev`.
+
+Note: As of now only NFS & SFTP were implemented in this app
 
 ## Backend setup
 
-1. Copy `.env.example` to `.env` and fill in your Nexus values.
-2. Start the backend with `npm run server` or `npm run dev:server`.
-3. Health check: `GET http://localhost:4000/api/health`
+1. Code is in backend folder
+2. Run the Spring Application class "PackageImportBackendApplication" to test the backend on http://localhost:7000
 
 ## Main backend endpoints
 
